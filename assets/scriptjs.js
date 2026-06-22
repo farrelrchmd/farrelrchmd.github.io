@@ -1,401 +1,259 @@
-/* =========================
-   LOADING SCREEN
-========================= */
-window.addEventListener("load", () => {
-   const loader = document.querySelector(".loading-screen");
-   if (!loader) return;
- 
-   setTimeout(() => {
-     loader.classList.add("fade-out");
-     setTimeout(() => loader.remove(), 600);
-   }, 800);
- });
- 
- 
- /* =========================
-    SMOOTH SCROLL NAVIGATION
- ========================= */
- document.querySelectorAll('.navbar a').forEach(anchor => {
-   anchor.addEventListener('click', function (e) {
-     e.preventDefault();
- 
-     const targetId = this.getAttribute('href');
-     const targetSection = document.querySelector(targetId);
- 
-     if (targetSection) {
-       targetSection.scrollIntoView({
-         behavior: 'smooth',
-         block: 'start'
-       });
-     }
-   });
- });
- 
- 
- /* =========================
-    ACTIVE NAV ON SCROLL
- ========================= */
- const sections = document.querySelectorAll("section");
- const navLinks = document.querySelectorAll(".navbar a");
- 
- window.addEventListener("scroll", () => {
-   let current = "";
- 
-   sections.forEach(section => {
-     const sectionTop = section.offsetTop - 120;
-     const sectionHeight = section.offsetHeight;
- 
-     if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-       current = section.getAttribute("id");
-     }
-   });
- 
-   navLinks.forEach(link => {
-     link.classList.remove("active");
-     if (link.getAttribute("href") === `#${current}`) {
-       link.classList.add("active");
-     }
-   });
- });
- 
-
-/* =========================
-   HOME SECTION - SMOOTH SCROLL
-========================= */
+/* ============================================================
+   FARREL RACHMADI — PORTFOLIO SCRIPT
+   ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Smooth scroll for CTA buttons
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const href = this.getAttribute('href');
-      
-      // Skip if it's just "#" or a download link
-      if (href === '#' || this.hasAttribute('download')) return;
-      
-      e.preventDefault();
-      const target = document.querySelector(href);
-      
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    });
-  });
-});
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-
-const items = document.querySelectorAll('.experience-item');
-const contents = document.querySelectorAll('.experience-content');
-
-items.forEach(item => {
-  item.addEventListener('click', () => {
-    items.forEach(i => i.classList.remove('active'));
-    contents.forEach(c => c.classList.remove('active'));
-
-    item.classList.add('active');
-    document.getElementById(item.dataset.target).classList.add('active');
-  });
-});
-
-/* =========================
-   ABOUT SECTION ANIMATIONS
-========================= */
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  /* -------------------------
-     Shared Observer Options
-  ------------------------- */
-  const observerOptions = {
-    threshold: 0.2,
-    rootMargin: '0px 0px -100px 0px'
-  };
-
-  /* -------------------------
-     About Hero Reveal
-  ------------------------- */
-  const aboutHero = document.querySelector('.about-hero');
-
-  if (aboutHero) {
-    aboutHero.style.opacity = '0';
-    aboutHero.style.transform = 'translateY(40px)';
-    aboutHero.style.transition = 'all 0.8s ease';
-
-    const heroObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          heroObserver.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    heroObserver.observe(aboutHero);
+  /* ---------------------------------------------------------
+     LOADING SCREEN
+  --------------------------------------------------------- */
+  const loadingScreen = document.getElementById('loadingScreen');
+  if (loadingScreen) {
+    window.setTimeout(() => {
+      loadingScreen.classList.add('hidden');
+    }, reduceMotion ? 0 : 600);
   }
 
-  /* -------------------------
-     Pillar Cards Reveal
-  ------------------------- */
-  const pillarCards = document.querySelectorAll('.pillar-card');
+  /* ---------------------------------------------------------
+     FOOTER YEAR
+  --------------------------------------------------------- */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  pillarCards.forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'all 0.6s ease';
-  });
+  /* ---------------------------------------------------------
+     MOBILE NAV TOGGLE
+  --------------------------------------------------------- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
 
-  const pillarObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }, index * 150);
-        pillarObserver.unobserve(entry.target);
-      }
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-  }, observerOptions);
 
-  pillarCards.forEach(card => pillarObserver.observe(card));
-
-  /* -------------------------
-     Education & Credentials Reveal
-  ------------------------- */
-  const credentialItems = document.querySelectorAll(
-    '.credential-item, .credentials-list li'
-  );
-
-  credentialItems.forEach(item => {
-    item.style.opacity = '0';
-    item.style.transform = 'translateY(20px)';
-    item.style.transition = 'all 0.6s ease';
-  });
-
-  const credentialObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }, index * 120);
-        credentialObserver.unobserve(entry.target);
-      }
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
-  }, observerOptions);
+  }
 
-  credentialItems.forEach(item => credentialObserver.observe(item));
+  /* ---------------------------------------------------------
+     SCROLL-SPY: highlight active nav link
+  --------------------------------------------------------- */
+  const sections = document.querySelectorAll('main .section');
+  const navAnchors = document.querySelectorAll('.nav-links a');
 
-});
+  if (sections.length && navAnchors.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navAnchors.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+    sections.forEach((section) => spy.observe(section));
+  }
 
-// Animate education cards
-const educationCards = document.querySelectorAll('.education-card');
+  /* ---------------------------------------------------------
+     ROLE TICKER (typewriter effect in the hero)
+  --------------------------------------------------------- */
+  const tickerEl = document.getElementById('roleTickerText');
+  const roles = ['Data Analyst', 'Business Intelligence', 'Process Automation', 'Applied AI / ML'];
 
-const educationObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, index) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, index * 150);
-      educationObserver.unobserve(entry.target);
+  if (tickerEl) {
+    if (reduceMotion) {
+      tickerEl.textContent = roles.join(' · ');
+    } else {
+      let roleIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      const tick = () => {
+        const current = roles[roleIndex];
+
+        if (!deleting) {
+          charIndex += 1;
+          tickerEl.textContent = current.slice(0, charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            window.setTimeout(tick, 1600);
+            return;
+          }
+          window.setTimeout(tick, 55);
+        } else {
+          charIndex -= 1;
+          tickerEl.textContent = current.slice(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            window.setTimeout(tick, 300);
+            return;
+          }
+          window.setTimeout(tick, 28);
+        }
+      };
+
+      tick();
     }
+  }
+
+  /* ---------------------------------------------------------
+     EXPERIENCE TAB SWITCHING
+  --------------------------------------------------------- */
+  const expButtons = document.querySelectorAll('.experience-item');
+  const expPanels = document.querySelectorAll('.experience-content');
+
+  expButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+
+      expButtons.forEach((b) => b.classList.remove('active'));
+      expPanels.forEach((p) => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) targetPanel.classList.add('active');
+    });
   });
-}, {
-  threshold: 0.2,
-  rootMargin: '0px 0px -100px 0px'
-});
 
-educationCards.forEach(card => {
-  educationObserver.observe(card);
-});
-
-
-/* =========================
-   PROJECTS SECTION - LIGHTWEIGHT
-========================= */
-
-document.addEventListener('DOMContentLoaded', () => {
-  
-  // Filter functionality
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  /* ---------------------------------------------------------
+     PROJECT FILTERING
+  --------------------------------------------------------- */
+  const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
 
-  filterBtns.forEach(btn => {
+  filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      
-      filterBtns.forEach(b => b.classList.remove('active'));
+      const filter = btn.getAttribute('data-filter');
+
+      filterButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      
-      projectCards.forEach(card => {
-        const categories = card.dataset.category.split(' ');
-        
-        if (filter === 'all' || categories.includes(filter)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
+
+      projectCards.forEach((card) => {
+        const category = card.getAttribute('data-category') || '';
+        const matches = filter === 'all' || category.includes(filter);
+        card.classList.toggle('is-hidden', !matches);
       });
     });
   });
 
-  // Modal functionality
+  /* ---------------------------------------------------------
+     PROJECT MODAL
+  --------------------------------------------------------- */
   const modal = document.getElementById('projectModal');
   const modalBody = document.getElementById('modalBody');
-  const viewBtns = document.querySelectorAll('.view-detail-btn');
+  const modalClose = modal ? modal.querySelector('.modal-close') : null;
+  const modalOverlay = modal ? modal.querySelector('.modal-overlay') : null;
 
-  viewBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.project-card');
-      const data = card.dataset;
-      
-      const tags = data.tags.split(',');
-      const features = data.features.split('|');
-      const links = JSON.parse(data.links);
-      
-      modalBody.innerHTML = `
-        <div class="modal-header">
-          <h2>${data.title}</h2>
-          <p class="modal-subtitle">${data.subtitle}</p>
-        </div>
-        
-        <div class="modal-tags">
-          ${tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}
-        </div>
+  const buildModalContent = (card) => {
+    const title = card.getAttribute('data-title') || '';
+    const subtitle = card.getAttribute('data-subtitle') || '';
+    const tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
+    const description = card.getAttribute('data-description') || '';
+    const features = (card.getAttribute('data-features') || '').split('|').filter(Boolean);
+    const tools = card.getAttribute('data-tools') || '';
+    const role = card.getAttribute('data-role') || '';
+    const year = card.getAttribute('data-year') || '';
 
-        <div class="modal-section">
-          <h3>About the Project</h3>
-          <p>${data.description}</p>
-        </div>
+    let links = [];
+    try {
+      links = JSON.parse(card.getAttribute('data-links') || '[]');
+    } catch (e) {
+      links = [];
+    }
 
-        <div class="modal-section">
-          <h3>Key Features</h3>
-          <ul>${features.map(f => `<li>${f}</li>`).join('')}</ul>
-        </div>
+    const tagsHTML = tags.map((t) => `<span>${t.trim()}</span>`).join('');
+    const featuresHTML = features.map((f) => `<li>${f.trim()}</li>`).join('');
+    const linksHTML = links
+      .map(
+        (l) =>
+          `<a href="${l.url}" target="_blank" rel="noopener">${l.text} <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`
+      )
+      .join('');
 
-        <div class="modal-section">
-          <h3>Tools & Technologies</h3>
-          <p>${data.tools}</p>
-        </div>
+    modalBody.innerHTML = `
+      <p class="modal-eyebrow">Project Detail</p>
+      <h2>${title}</h2>
+      <p class="modal-subtitle">${subtitle}</p>
+      <div class="modal-tags">${tagsHTML}</div>
+      <p class="modal-desc">${description}</p>
+      ${
+        featuresHTML
+          ? `<p class="modal-section-title">Key Features</p><ul class="modal-features">${featuresHTML}</ul>`
+          : ''
+      }
+      <div class="modal-meta-grid">
+        <div><span class="modal-meta-label">Role</span><span class="modal-meta-value">${role}</span></div>
+        <div><span class="modal-meta-label">Year</span><span class="modal-meta-value">${year}</span></div>
+        <div><span class="modal-meta-label">Tools</span><span class="modal-meta-value">${tools}</span></div>
+      </div>
+      ${linksHTML ? `<div class="modal-links">${linksHTML}</div>` : ''}
+    `;
+  };
 
-        <div class="modal-section">
-          <h3>My Role</h3>
-          <p>${data.role}</p>
-        </div>
+  const openModal = (card) => {
+    if (!modal || !modalBody) return;
+    buildModalContent(card);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
 
-        <div class="modal-section">
-          <h3>Project Links</h3>
-          <div class="modal-links">
-            ${links.map(l => `
-              <a href="${l.url}" class="modal-link" target="_blank">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                ${l.text}
-              </a>
-            `).join('')}
-          </div>
-        </div>
-      `;
-
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  // Close modal
   const closeModal = () => {
-    modal.classList.remove('active');
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   };
 
-  document.querySelector('.modal-close').addEventListener('click', closeModal);
-  document.querySelector('.modal-overlay').addEventListener('click', closeModal);
-  
+  projectCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      // Avoid double-trigger when clicking the explicit detail button
+      openModal(card);
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
       closeModal();
     }
   });
-});
 
-/* ================================
-   CONTACT SECTION INTERACTIONS
-================================ */
+  /* ---------------------------------------------------------
+     SCROLL REVEAL
+  --------------------------------------------------------- */
+  const revealTargets = document.querySelectorAll(
+    '.pillar-card, .skill-category, .credential-item, .cert-item, .project-card, .contact-card, .story-quote'
+  );
+  revealTargets.forEach((el) => el.classList.add('reveal'));
 
-// Reveal on scroll
-const contactCards = document.querySelectorAll('.contact-card');
-
-const contactObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('contact-show');
-      }
-    });
-  },
-  {
-    threshold: 0.2
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('in-view'));
   }
-);
-
-contactCards.forEach(card => {
-  contactObserver.observe(card);
 });
-
-
-// Reflective hover effect (light follow)
-contactCards.forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    card.style.setProperty('--x', `${x}px`);
-    card.style.setProperty('--y', `${y}px`);
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.setProperty('--x', `50%`);
-    card.style.setProperty('--y', `50%`);
-  });
-});
-
-
-// Optional: copy email / whatsapp on click
-contactCards.forEach(card => {
-  card.addEventListener('click', (e) => {
-    const type = card.querySelector('h4')?.innerText;
-
-    if (type === 'Email') {
-      e.preventDefault();
-      navigator.clipboard.writeText('your@email.com');
-      showContactToast('Email copied to clipboard');
-    }
-
-    if (type === 'WhatsApp') {
-      e.preventDefault();
-      navigator.clipboard.writeText('+628xxxxxxxxxx');
-      showContactToast('WhatsApp number copied');
-    }
-  });
-}); 
-
-
-// Simple toast
-function showContactToast(text) {
-  const toast = document.createElement('div');
-  toast.className = 'contact-toast';
-  toast.innerText = text;
-
-  document.body.appendChild(toast);
-
-  setTimeout(() => toast.classList.add('show'), 50);
-  setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 300);
-  }, 2000);
-}
