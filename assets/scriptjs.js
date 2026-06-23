@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
      ROLE TICKER (typewriter effect in the hero)
   --------------------------------------------------------- */
   const tickerEl = document.getElementById('roleTickerText');
-  const roles = ['Data Analyst', 'Business Intelligence', 'Process Automation', 'Applied AI / ML'];
-
+  const roles = ['Data Analyst', 'AI/ML Enthusiast', 'AI Automation', 'Business Intelligence'];
+  
   if (tickerEl) {
     if (reduceMotion) {
       tickerEl.textContent = roles.join(' · ');
