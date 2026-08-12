@@ -1,854 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farrel Rachmadi — Data &amp; AI Analyst</title>
-    <meta name="description" content="Portfolio of Farrel Rachmadi, an Information Science graduate specializing in data analysis, business intelligence, and applied AI. Experienced with Power BI, Python, Excel automation, n8n, and LLM-based data tools.">
-    <meta name="theme-color" content="#0B0E13">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farrel Rachmadi — Data &amp; AI Analyst</title>
+  <meta name="description" content="Portfolio of Farrel Rachmadi, an Information Science student specializing in data analysis, business intelligence, and applied AI. Power BI, Python, Excel automation, n8n, and LLM-based data tools.">
+  <meta name="author" content="Farrel Rachmadi">
+  <meta name="theme-color" content="#0B0E13">
+  <link rel="canonical" href="https://farrelrchmd.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Farrel Rachmadi — Data & AI Analyst">
-    <meta property="og:description" content="Information Science graduate specializing in data analysis, business intelligence, and applied AI. Power BI · Python · Excel Automation · n8n · LLM tools.">
-    <meta property="og:image" content="images/farrel_profesional.png">
+  <!-- Social previews need absolute URLs — relative paths render no image. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://farrelrchmd.github.io/">
+  <meta property="og:title" content="Farrel Rachmadi — Data &amp; AI Analyst">
+  <meta property="og:description" content="Information Science student specializing in data analysis, business intelligence, and applied AI. Power BI · Python · Excel Automation · n8n · LLM tools.">
+  <meta property="og:image" content="https://farrelrchmd.github.io/images/farrel_profesional.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://farrelrchmd.github.io/images/farrel_profesional.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/customcss.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Farrel Rachmadi",
-      "jobTitle": "Data & AI Analyst",
-      "description": "Information Science graduate specializing in data analysis, business intelligence, and applied AI.",
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Universitas Pembangunan Nasional Veteran Jakarta"
-      },
-      "knowsAbout": ["Data Analysis", "Business Intelligence", "Power BI", "Python", "Machine Learning", "Natural Language Processing", "Workflow Automation", "n8n", "Large Language Models", "Excel VBA"],
-      "sameAs": [
-        "https://www.linkedin.com/in/farrelrioluckyrachmadi/",
-        "https://github.com/WisdomInLucas",
-        "https://www.instagram.com/farrelrchmd/"
-      ]
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Farrel Rachmadi",
+    "jobTitle": "Data & AI Analyst",
+    "email": "rachmadifarrel@gmail.com",
+    "description": "Information Science student specializing in data analysis, business intelligence, and applied AI.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universitas Pembangunan Nasional Veteran Jakarta"
+    },
+    "knowsAbout": ["Data Analysis", "Business Intelligence", "Power BI", "Python", "Machine Learning", "Natural Language Processing", "Workflow Automation", "n8n", "Large Language Models", "Excel VBA"],
+    "sameAs": [
+      "https://www.linkedin.com/in/farrelrioluckyrachmadi/",
+      "https://github.com/farrelrchmd",
+      "https://www.instagram.com/farrelrchmd/"
+    ]
+  }
+  </script>
+
+  <script type="module" src="assets/js/app.js"></script>
 </head>
+
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loader-ring"></div>
-        <div class="loading-text">Initializing Experience...</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Single soft glow replaces the three animated orbs + grid overlay -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="navbar" data-nav>
+    <a class="nav-logo" href="#home" aria-label="Farrel Rachmadi — home">FR</a>
+
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-links" id="nav-links" data-nav-list></div>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- No PDF ships with the site; JS opens the request dialog, no-JS falls to #contact. -->
+      <a class="nav-resume" href="#contact" data-resume>
+        <span>Resume</span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle type="button"
+              aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <!-- Ambient Background -->
-    <div class="ambient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
-
-    <!-- Grid Overlay -->
-    <div class="grid-overlay"></div>
-
-    <!-- Main Container -->
-    <div class="container">
-
-        <!-- NAVBAR (GLOBAL) -->
-        <nav class="navbar">
-          <a href="#home" class="nav-logo">FR</a>
-
-          <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-            <span></span><span></span><span></span>
-          </button>
-
-          <div class="nav-links" id="navLinks">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-          </div>
-
-          <a href="assets/Farrel_Rachmadi_CV.pdf" class="nav-resume" download>
-            <i class="fa-solid fa-arrow-down-to-line"></i>
-            <span>Resume</span>
-          </a>
-        </nav>
-
-        <main class="page-wrapper">
-
-          <!-- HOME / HERO -->
-          <section id="home" class="section home">
-            <div class="home-hero-centered">
-
-              <!-- Badge -->
-              <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Aspiring AI Architect &amp; Ai Engineer
-              </div>
-
-              <!-- Role Ticker -->
-              <p class="role-ticker" aria-hidden="true">
-                <span id="roleTickerText"></span><span class="ticker-cursor">|</span>
-              </p>
-              <span class="sr-only" id="roleTickerSR">Data Analyst, Business Intelligence, Process Automation, Applied AI</span>
-
-              <!-- Main Headline -->
-              <h1 class="hero-main-title">
-                Farrel Rachmadi
-              </h1>
-
-              <!-- Description -->
-              <p class="hero-description">
-                Final-year Information Science who turns raw data into decisions and automating financial
-                workflows in Excel and n8n, building Power BI dashboards, and exploring applied AI through large
-                language models and NLP. Grounded in accounting and government finance, with growing fluency in
-                Python and machine learning fundamentals. Comfortable moving between spreadsheets, dashboards, and
-                code, with a track record of clear documentation across corporate, consulting, and government teams.
-              </p>
-
-              <!-- CTA Buttons -->
-              <div class="hero-cta-buttons">
-                <a href="assets/Farrel_Rachmadi_CV.pdf" class="cta-btn primary" download>
-                  <span>Download CV</span>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 4V16M12 16L7 11M12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M5 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </a>
-                <a href="#projects" class="cta-btn secondary">
-                  <span>View Projects</span>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-              </div>
-
-              <!-- Quick Ledger -->
-              <div class="hero-ledger" aria-label="Quick credentials">
-                <div class="ledger-entry">
-                  <span class="ledger-value">3.77</span>
-                  <span class="ledger-label">GPA / 4.00</span>
-                </div>
-                <span class="ledger-divider" aria-hidden="true"></span>
-                <div class="ledger-entry">
-                  <span class="ledger-value">02</span>
-                  <span class="ledger-label">Certifications</span>
-                </div>
-                <span class="ledger-divider" aria-hidden="true"></span>
-                <div class="ledger-entry">
-                  <span class="ledger-value">05</span>
-                  <span class="ledger-label">Projects</span>
-                </div>
-                <span class="ledger-divider" aria-hidden="true"></span>
-                <div class="ledger-entry">
-                  <span class="ledger-value">04</span>
-                  <span class="ledger-label">Internships</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- ABOUT -->
-          <section id="about" class="section about">
-            <div class="section-head">
-              <h2 class="section-title">About Me</h2>
-              <div class="ledger-rule" aria-hidden="true"></div>
-              <p class="section-subtitle">Get to know me better</p>
-            </div>
-
-            <!-- Hero Grid: Photo + Story -->
-            <div class="about-hero">
-              <div class="about-photo-container">
-                <div class="about-photo-single">
-                  <img src="images/farrel_profesional.png" alt="Farrel Rachmadi">
-                  <div class="photo-overlay"></div>
-                </div>
-              </div>
-
-              <div class="about-story">
-                <h3>Who I Am</h3>
-                <p>
-                  I'm Farrel Rachmadi, an Information Science student with a strong
-                  interest in transforming data into actionable insight. My experience
-                  across government finance, enterprise systems, and technology-driven
-                  environments has shaped how I connect raw data with real business
-                  decisions — and increasingly, with applied AI tools like large
-                  language models.
-                </p>
-                <p>
-                  I'm particularly interested in building analytical systems that improve
-                  efficiency — ranging from workflow automation and dashboard development to
-                  leading structured, data-driven initiatives. With a foundation in accounting
-                  and data analysis, I bring financial discipline and structured thinking into
-                  every project.
-                </p>
-                <p>
-                  Beyond tools and frameworks, I value understanding context. I believe meaningful
-                  solutions come from knowing not only <em>what</em> the data says, but <em>why</em>
-                  it matters.
-                </p>
-
-                <blockquote class="story-quote">
-                  <p>"God grant me the grace, to accept the things I cannot change, the courage
-                  to change the things I can, and the wisdom to know the difference."</p>
-                  <cite>Personal motto</cite>
-                </blockquote>
-              </div>
-            </div>
-
-            <!-- EDUCATION & CREDENTIALS -->
-            <div class="about-credentials">
-              <h3 class="credentials-title">Education &amp; Credentials</h3>
-              <p class="credentials-subtitle">
-                Academic foundation and professional certifications supporting my analytical journey
-              </p>
-
-              <!-- EDUCATION -->
-              <div class="credentials-block">
-                <h4 class="credentials-heading">Education</h4>
-
-                <div class="credential-item">
-                  <strong>Universitas Pembangunan Nasional Veteran Jakarta</strong>
-                  <span>Bachelor of Information Science</span>
-                  <small>2023 – Present · GPA 3.77 / 4.00</small>
-                </div>
-
-                <div class="credential-item">
-                  <strong>SMKN 47 Jakarta</strong>
-                  <span>Certified Junior Accountant</span>
-                  <small>2020 – 2023 · Grade 90 / 100</small>
-                </div>
-              </div>
-
-              <!-- CERTIFICATIONS -->
-              <div class="credentials-block">
-                <h4 class="credentials-heading">Certification</h4>
-                <ul class="cert-list">
-                  <li class="cert-item">
-                    <div class="cert-content">
-                      <a href="https://www.credly.com/badges/63b9735e-287c-4b9f-a7f0-5b9a0bf29d23" target="_blank" rel="noopener" class="cert-link">
-                        <strong>Data Classification &amp; Summarization Using IBM Granite</strong>
-                      </a>
-                      <div class="cert-skills">
-                        <span>LLM</span>
-                        <span>AI</span>
-                        <span>Data Classification</span>
-                        <span>Summarization</span>
-                      </div>
-                      <span class="cert-meta">Issued 2025</span>
-                    </div>
-                    <a href="https://www.credly.com/badges/63b9735e-287c-4b9f-a7f0-5b9a0bf29d23" target="_blank" rel="noopener" class="cert-real-badge">
-                      <img src="images/data-classification-and-summarization-using-ibm-gra.png" alt="IBM Granite Certification Badge">
-                    </a>
-                  </li>
-                  <li class="cert-item">
-                    <div class="cert-content">
-                      <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=60C896631E8D53E3698194EB8F5CC68CFB73A9D1E13B5AD67F6591A4076EB037" target="_blank" rel="noopener" class="cert-link">
-                        <strong>OCI AI Foundation</strong>
-                      </a>
-                      <div class="cert-skills">
-                        <span>AI</span>
-                        <span>Machine Learning</span>
-                        <span>Cloud</span>
-                        <span>OCI</span>
-                      </div>
-                      <span class="cert-meta">Issued 2025</span>
-                    </div>
-                    <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=60C896631E8D53E3698194EB8F5CC68CFB73A9D1E13B5AD67F6591A4076EB037" target="_blank" rel="noopener" class="cert-real-badge">
-                      <img src="images/OCI25AICFA.png" alt="Oracle OCI AI Foundation Badge">
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- THREE PILLARS -->
-            <div class="about-pillars">
-              <div class="pillar-card">
-                <div class="pillar-icon">💡</div>
-                <h3>My Approach</h3>
-                <p>
-                  I begin by deeply understanding the problem before designing solutions.
-                  My approach balances structured analysis with creative thinking—ensuring
-                  insights are both accurate and actionable.
-                </p>
-                <ul class="pillar-list">
-                  <li>Data-driven decision making</li>
-                  <li>Structured problem solving</li>
-                  <li>Clear analytical storytelling</li>
-                  <li>Iterative improvement</li>
-                </ul>
-              </div>
-
-              <div class="pillar-card">
-                <div class="pillar-icon">🎯</div>
-                <h3>My Values</h3>
-                <p>
-                  I value integrity, accountability, and collaboration. Quality matters
-                  more than speed, and learning from mistakes is essential for sustainable
-                  growth.
-                </p>
-                <ul class="pillar-list">
-                  <li>Integrity &amp; transparency</li>
-                  <li>Collaborative mindset</li>
-                  <li>Lifelong learning</li>
-                  <li>Outcome-oriented work</li>
-                </ul>
-              </div>
-
-              <div class="pillar-card">
-                <div class="pillar-icon">🚀</div>
-                <h3>My Goals</h3>
-                <p>
-                  I aspire to become a data professional capable of leading analytical
-                  initiatives and driving business transformation through technology
-                  and insights.
-                </p>
-                <ul class="pillar-list">
-                  <li>Advance analytics expertise</li>
-                  <li>Build scalable data solutions</li>
-                  <li>Lead impactful projects</li>
-                  <li>Mentor future analysts</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <!-- SKILLS -->
-          <section id="skills" class="section skills">
-            <div class="section-head">
-              <h2 class="section-title">Skills &amp; Toolkit</h2>
-              <div class="ledger-rule" aria-hidden="true"></div>
-              <p class="section-subtitle">What I bring to a data &amp; AI team, grouped by how it gets used</p>
-            </div>
-
-            <div class="skills-grid">
-              <div class="skill-category">
-                <h4 class="skill-category-title">Data &amp; Analytics</h4>
-                <div class="skill-chips">
-                  <span class="chip">Excel (Advanced Formulas &amp; VBA)</span>
-                  <span class="chip">PivotTables</span>
-                  <span class="chip">Power BI</span>
-                  <span class="chip">Power Query &amp; DAX</span>
-                  <span class="chip">R Studio &amp; RMarkdown</span>
-                  <span class="chip">Data Visualization</span>
-                </div>
-              </div>
-
-              <div class="skill-category">
-                <h4 class="skill-category-title">AI &amp; Machine Learning</h4>
-                <div class="skill-chips">
-                  <span class="chip">Python (Pandas, Scikit-learn)</span>
-                  <span class="chip">Natural Language Processing</span>
-                  <span class="chip">Sentiment Analysis</span>
-                  <span class="chip">Naive Bayes Classification</span>
-                  <span class="chip">Inference Knowledge</span>
-                  <span class="chip">K-Means Clusstering</span>
-                  <span class="chip">Large Language Models (IBM Granite)</span>
-                  <span class="chip">Oracle Cloud AI Foundations</span>
-                </div>
-              </div>
-
-              <div class="skill-category">
-                <h4 class="skill-category-title">Automation &amp; Engineering</h4>
-                <div class="skill-chips">
-                  <span class="chip">n8n Workflow Automation</span>
-                  <span class="chip">ETL Pipeline &amp; Data Mart Design</span>
-                  <span class="chip">Webhooks &amp; API Integration</span>
-                  <span class="chip">Real-time Alerting</span>
-                </div>
-              </div>
-
-              <div class="skill-category">
-                <h4 class="skill-category-title">Finance &amp; Domain Expertise</h4>
-                <div class="skill-chips">
-                  <span class="chip">Financial Reporting</span>
-                  <span class="chip">Bank Reconciliation &amp; Payroll</span>
-                  <span class="chip">Government Finance Compliance</span>
-                  <span class="chip">Accounting Fundamentals</span>
-                </div>
-              </div>
-
-              <div class="skill-category">
-                <h4 class="skill-category-title">Design &amp; Prototyping</h4>
-                <div class="skill-chips">
-                  <span class="chip">Figma</span>
-                  <span class="chip">Whimsical</span>
-                  <span class="chip">Canva</span>
-                  <span class="chip">UI/UX Research</span>
-                </div>
-              </div>
-
-              <div class="skill-category">
-                <h4 class="skill-category-title">Leadership &amp; Communication</h4>
-                <div class="skill-chips">
-                  <span class="chip">Cross-functional Coordination</span>
-                  <span class="chip">Team Leadership (60+ members)</span>
-                  <span class="chip">Stakeholder Documentation</span>
-                  <span class="chip">Negotiation &amp; Conflict Resolution</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- EXPERIENCE -->
-          <section id="experience" class="section experience">
-
-            <div class="section-head">
-              <h2 class="section-title">Experience</h2>
-              <div class="ledger-rule" aria-hidden="true"></div>
-              <p class="section-subtitle">Professional &amp; Organizational Journey</p>
-            </div>
-
-            <div class="experience-wrapper">
-
-              <!-- LEFT COLUMN -->
-              <div class="experience-list">
-
-                <p class="experience-group-title">Professional</p>
-
-                <button class="experience-item active" data-target="exp-transjakarta">
-                  <h4>Data Annotator on CV AI</h4>
-                  <span>PT Transjakarta</span>
-                  <small>Apr 2026 – Jun 2026</small>
-                </button>
-
-                <button class="experience-item" data-target="exp-jawapos">
-                  <h4>SEO Data Analyst Intern</h4>
-                  <span>PT Jawa Pos Group Multimedia</span>
-                  <small>Feb 2026 – Apr 2026</small>
-                </button>
-
-                <button class="experience-item" data-target="exp-swan">
-                  <h4>Data Science &amp; Automation Intern</h4>
-                  <span>PT SWAN Statistics</span>
-                  <small>Sep 2025 – Apr 2026</small>
-                </button>
-
-                <button class="experience-item" data-target="exp-kf">
-                  <h4>Big Data Analyst</h4>
-                  <span>Kimia Farma × Rakamin</span>
-                  <small>Jan 2024 – Feb 2024</small>
-                </button>
-
-                <p class="experience-group-title">Organizational</p>
-
-                <button class="experience-item" data-target="exp-himasifo">
-                  <h4>Ketua Himpunan</h4>
-                  <span>HIMASIFO UPNVJ</span>
-                  <small>Jan 2025 – Jan 2026</small>
-                </button>
-
-                <button class="experience-item" data-target="exp-bem">
-                  <h4>Career Development Staff</h4>
-                  <span>BEM FISIP UPNVJ</span>
-                  <small>Jan 2025 – Jan 2026</small>
-                </button>
-
-              </div>
-
-              <!-- RIGHT COLUMN -->
-              <div class="experience-detail">
-
-                <!-- PT Transjakarta -->
-                <div class="experience-content active" id="exp-transjakarta">
-                  <h3>Data Annotator on AI Computer Vision Intern</h3>
-                  <p class="experience-place">PT Transjakarta</p>
-                  <ul>
-                    <li> Reviewed, annotated, and versioned datasets for computer vision projects supporting public transportation operations</li>
-                    <li>Conducted Quality Assurance testing for "Tara" chatbot in TJ app, ensuring response accuracy, clarity, and usability</li>
-                    <li>Collaborated in improving dataset quality to support reliable model performance in real-world public service use cases</li>
-                    <li>Gained hands-on experience in computer vision pipelines, including data preprocessing, labeling standards, and model readiness</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Computer Vision</span>
-                    <span class="chip small">CVAT</span>
-                    <span class="chip small">Data Cleaning</span>
-                    <span class="chip small">AI Workflow</span>
-                  </div>
-                </div>
-
-                <!-- PT JAWA POS GROUP MULTIMEDIA -->
-                <div class="experience-content" id="exp-jawapos">
-                  <h3>SEO Data Analyst Intern</h3>
-                  <p class="experience-place">PT Jawa Pos Group Multimedia</p>
-                  <ul>
-                    <li>Built an automated data collection and monitoring tool using Python, Apify, and PostgreSQL to structure competitor data for continuous performance tracking</li>
-                    <li>Applied sentiment analysis and engagement analytics to detect content and audience trends, presenting findings through visual reports for stakeholders</li>
-                    <li>Developed an automated data pipeline to extract, process, and distribute trending keyword insights supporting strategic planning</li>
-                    <li>Built scheduled data monitoring and alert systems via Telegram bots for real-time reporting on key performance metrics</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Python</span>
-                    <span class="chip small">Apify</span>
-                    <span class="chip small">PostgreSQL</span>
-                    <span class="chip small">Sentiment Analysis</span>
-                    <span class="chip small">Telegram Bots</span>
-                  </div>
-                </div>
-
-                <!-- PT SWAN -->
-                <div class="experience-content" id="exp-swan">
-                  <h3>Data Science &amp; Automation Intern</h3>
-                  <p class="experience-place">PT SWAN Statistics</p>
-                  <ul>
-                    <li>Processed, cleaned, and validated financial &amp; credit risk datasets</li>
-                    <li>Built automated reporting and monitoring workflows using Excel (advanced formulas, VBA) and n8n</li>
-                    <li>Developed real-time financial market alerts</li>
-                    <li>Prepared structured analysis outputs and Excel-to-PPT materials for internal decision-making</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Excel VBA</span>
-                    <span class="chip small">n8n</span>
-                    <span class="chip small">Workflow Automation</span>
-                    <span class="chip small">Financial Alerts</span>
-                  </div>
-                </div>
-
-                <!-- KIMIA FARMA -->
-                <div class="experience-content" id="exp-kf">
-                  <h3>Big Data Analyst</h3>
-                  <p class="experience-place">Kimia Farma × Rakamin Academy</p>
-                  <ul>
-                    <li>Designed and implemented ETL pipelines for Data Warehouse development</li>
-                    <li>Built structured data marts to support analytical queries</li>
-                    <li>Developed Power BI dashboards translating complex datasets into actionable insights</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Power BI</span>
-                    <span class="chip small">DAX</span>
-                    <span class="chip small">ETL</span>
-                    <span class="chip small">Data Warehousing</span>
-                  </div>
-                </div>
-
-           <!-- HIMASIFO -->
-                <div class="experience-content" id="exp-himasifo">
-                  <h3>Ketua Himpunan</h3>
-                  <p class="experience-place">HIMASIFO UPN Veteran Jakarta</p>
-                  <ul>
-                    <li>Led and supervised 60+ active members across 7 departments</li>
-                    <li>Initiated and managed 10+ academic, career, and competition programs</li>
-                    <li>Resolved internal conflicts through structured negotiation strategies</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Leadership</span>
-                    <span class="chip small">Negotiation</span>
-                  </div>
-                </div>
-
-                <!-- BEM -->
-                <div class="experience-content" id="exp-bem">
-                  <h3>Career Development Staff</h3>
-                  <p class="experience-place">BEM FISIP UPN Veteran Jakarta</p>
-                  <ul>
-                    <li>Assisted in organizing career talks and employability programs</li>
-                    <li>Managed budgeting, logistics, and post-event reporting</li>
-                    <li>Managed partner activation and deliverables</li>
-                  </ul>
-                  <div class="exp-tools">
-                    <span class="chip small">Budgeting</span>
-                    <span class="chip small">Partner Management</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-
-          <!-- PROJECTS -->
-          <section id="projects" class="section projects">
-            <div class="section-head">
-              <h2 class="section-title">My Projects</h2>
-              <div class="ledger-rule" aria-hidden="true"></div>
-              <p class="section-subtitle">Showcasing my data analysis and design work</p>
-            </div>
-
-            <!-- Filters -->
-            <div class="project-filters" role="tablist" aria-label="Filter projects by category">
-              <button class="filter-btn active" data-filter="all">All</button>
-              <button class="filter-btn" data-filter="dashboard">Dashboards</button>
-              <button class="filter-btn" data-filter="analysis">AI &amp; Analysis</button>
-              <button class="filter-btn" data-filter="automation">Automation</button>
-              <button class="filter-btn" data-filter="design">Design</button>
-            </div>
-
-            <!-- Projects Grid -->
-            <div class="projects-grid">
-
-              <!-- Project 1: AutoLuxe -->
-              <div class="project-card" data-category="design"
-                   data-title="AutoLuxe"
-                   data-subtitle="Premium Car Workshop Mobile App"
-                   data-tags="Figma,UI/UX Design,Mobile App,Prototyping"
-                   data-description="AutoLuxe is a premium mobile application designed to streamline the customer experience for luxury car workshop services. The app provides an intuitive interface for booking appointments, tracking service progress, and managing premium vehicle maintenance."
-                   data-features="Easy appointment booking system with calendar integration|Real-time service tracking and notifications|Premium car catalog with detailed specifications|Service history and maintenance reminders|Direct communication with workshop staff|Secure payment integration"
-                   data-tools="Figma, Whimsical, Canva"
-                   data-role="UI/UX Researcher"
-                   data-year="2025"
-                   data-links='[{"text":"View Figma","url":"https://www.figma.com/design/VMAQqpvJRQqvzq4gDNKxPh/Autoluxe?node-id=0-1&p=f&t=wZM5p5NESZ19H70u-0"}]'>
-                <div class="project-image">
-                  <img src="images/logo_autoluxe.png" alt="AutoLuxe App">
-                  <div class="project-overlay">
-                    <button class="view-detail-btn">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
-                      </svg>
-                      View Details
-                    </button>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <div class="project-tags">
-                    <span class="tag">Figma</span>
-                    <span class="tag">UI/UX</span>
-                    <span class="tag">Mobile</span>
-                  </div>
-                  <h3 class="project-title">AutoLuxe</h3>
-                  <p class="project-description">Premium car workshop mobile app for luxury vehicle owners</p>
-                </div>
-              </div>
-
-              <!-- Project 2: MBSA -->
-              <div class="project-card" data-category="dashboard analysis"
-                   data-title="MBSA Dashboard"
-                   data-subtitle="Marketing Bank Survey Analysis"
-                   data-tags="R Studio,RMarkdown,Data Analysis,Sentiment Analysis"
-                   data-description="A comprehensive dashboard analyzing Gen Z financial behavior and survey responses for banking marketing strategies. Built using R Studio and RMarkdown, this project provides interactive visualizations and deep insight into youth banking preferences."
-                   data-features="Survey analysis of survey responses|Demographic breakdown and segmentation|Interactive data visualizations|Trend analysis across different banking products|Behavioral pattern identification|Actionable marketing insights"
-                   data-tools="R Studio, RMarkdown, ggplot2, tidyverse"
-                   data-role="Data Analyst"
-                   data-year="2025"
-                   data-links='[{"text":"GitHub Repo","url":"https://github.com/farrelrchmd/mbsa_project"}]'>
-                <div class="project-image">
-                  <img src="images/mbsa.png" alt="MBSA Dashboard">
-                  <div class="project-overlay">
-                    <button class="view-detail-btn">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
-                      </svg>
-                      View Details
-                    </button>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <div class="project-tags">
-                    <span class="tag">R Studio</span>
-                    <span class="tag">RMarkdown</span>
-                    <span class="tag">Analysis</span>
-                  </div>
-                  <h3 class="project-title">MBSA Dashboard</h3>
-                  <p class="project-description">Marketing bank sentiment analysis of Gen Z financial behavior</p>
-                </div>
-              </div>
-
-              <!-- Project 3: Kimia Farma -->
-              <div class="project-card" data-category="dashboard"
-                   data-title="Kimia Farma Sales Dashboard"
-                   data-subtitle="Business Intelligence Dashboard"
-                   data-tags="Power BI,ETL,Data Pipeline,Sales Analytics,Business Intelligence"
-                   data-description="A comprehensive sales performance dashboard created for Kimia Farma pharmacy chain as part of the Rakamin Academy program. The dashboard provides real-time insight into sales metrics, regional performance, and product trends."
-                   data-features="Sales KPIs and performance metrics|Regional sales comparison and analysis|Product category performance tracking|Time-series trend analysis|Interactive filtering and drill-down|Executive summary views"
-                   data-tools="Power BI, DAX, Power Query, Excel"
-                   data-role="BI Analyst"
-                   data-year="2024"
-                   data-links='[{"text":"View Dashboard","url":"https://www.linkedin.com/posts/farrelrioluckyrachmadi_starting-my-2nd-semester-im-delighted-to-activity-7158353107834310657-eHMF?utm_source=share&utm_medium=member_desktop&rcm=ACoAAESw_XQBlBc5O5GrpO2eqjkcuvaCdoo-Jlc"}]'>
-                <div class="project-image">
-                  <img src="images/rakamin.jpg" alt="Kimia Farma Dashboard">
-                  <div class="project-overlay">
-                    <button class="view-detail-btn">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
-                      </svg>
-                      View Details
-                    </button>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <div class="project-tags">
-                    <span class="tag">Power BI</span>
-                    <span class="tag">ETL</span>
-                    <span class="tag">Data Analysis</span>
-                  </div>
-                  <h3 class="project-title">Kimia Farma Sales</h3>
-                  <p class="project-description">Comprehensive sales performance dashboard for pharmacy chain</p>
-                </div>
-              </div>
-
-              <!-- Project 4: Sentiment Analysis -->
-              <div class="project-card" data-category="analysis"
-                   data-title="Tokocrypto Sentiment Analysis"
-                   data-subtitle="Google Play Review Analysis"
-                   data-tags="Python,NLP,Google Colab,Machine Learning,Naive Bayes"
-                   data-description="A sentiment analysis project analyzing Google Play Store reviews for the Tokocrypto cryptocurrency application. Built using Python in Google Colab, this project implements natural language processing techniques to classify user sentiment and extract insight."
-                   data-features="Text preprocessing and cleaning|Sentiment classification (positive/negative/neutral)|Review insight and trend analysis|Word cloud visualization|Rating correlation analysis|User feedback categorization"
-                   data-tools="Python, Pandas, Scikit-learn, Matplotlib, Google Colab"
-                   data-role="Data Analyst"
-                   data-year="2024"
-                   data-links='[{"text":"View Colab","url":"https://colab.research.google.com/drive/1WWVX9YgGHbNNFgfVAkyVb-3iAsw74RO8?usp=sharing"}]'>
-                <div class="project-image">
-                  <img src="images/sentimen.png" alt="Sentiment Analysis">
-                  <div class="project-overlay">
-                    <button class="view-detail-btn">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
-                      </svg>
-                      View Details
-                    </button>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <div class="project-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">NLP</span>
-                    <span class="tag">Colab</span>
-                  </div>
-                  <h3 class="project-title">Tokocrypto Sentiment</h3>
-                  <p class="project-description">Google Play review sentiment analysis for a cryptocurrency app</p>
-                </div>
-              </div>
-
-              <!-- Project 5: n8n Stock Reminder -->
-              <div class="project-card" data-category="automation"
-                   data-title="Stock Reminder Automation"
-                   data-subtitle="n8n Workflow Template"
-                   data-tags="n8n,Workflow Automation,API Integration,Real-time Alerts"
-                   data-description="An automated stock reminder system built with n8n workflow automation. This template pulls real-time stock data from APIs, processes the information, and sends personalized alerts to users based on their preferences and stock price thresholds."
-                   data-features="Real-time stock price monitoring via API|Automated data pulling and processing|Custom alert threshold configuration|Multi-channel notifications (Email, Telegram, Slack)|User preference management|Scheduled data refresh and updates"
-                   data-tools="n8n, Webhooks, JSON Processing"
-                   data-role="Automation Prototype"
-                   data-year="2025"
-                   data-links='[]'>
-                <div class="project-image">
-                  <img src="images/n8n.png" alt="n8n Stock Reminder">
-                  <div class="project-overlay">
-                    <button class="view-detail-btn">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
-                        <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="2"/>
-                      </svg>
-                      View Details
-                    </button>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <div class="project-tags">
-                    <span class="tag">n8n</span>
-                    <span class="tag">API</span>
-                    <span class="tag">Automation</span>
-                  </div>
-                  <h3 class="project-title">Stock Reminder Automation</h3>
-                  <p class="project-description">Automated stock alert system using n8n workflow automation</p>
-                </div>
-              </div>
-
-            </div>
-          </section>
-
-          <!-- Project Modal -->
-          <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
-            <div class="modal-overlay"></div>
-            <div class="modal-content">
-              <button class="modal-close" aria-label="Close project details">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </button>
-              <div class="modal-body" id="modalBody"></div>
-            </div>
-          </div>
-
-
-          <!-- CONTACT -->
-          <section id="contact" class="section contact">
-
-            <div class="section-head">
-              <h2 class="section-title">Contact</h2>
-              <div class="ledger-rule" aria-hidden="true"></div>
-              <p class="section-subtitle">
-                Feel free to reach out for collaboration or discussion
-              </p>
-            </div>
-
-            <a href="mailto:rachmadifarrel@gmail.com" class="contact-direct">
-              <span>Email Me Directly</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-
-            <div class="contact-grid custom-contact-grid">
-
-              <!-- LEFT COLUMN -->
-              <div class="contact-column">
-
-                <a href="https://www.linkedin.com/in/farrelrioluckyrachmadi/" target="_blank" rel="noopener" class="contact-card">
-                  <div class="contact-icon">
-                    <i class="fab fa-linkedin-in"></i>
-                  </div>
-                  <div class="contact-text">
-                    <h4>LinkedIn</h4>
-                    <p>Farrel Rachmadi</p>
-                  </div>
-                </a>
-
-                <a href="mailto:rachmadifarrel@gmail.com" class="contact-card">
-                  <div class="contact-icon">
-                    <i class="fas fa-envelope"></i>
-                  </div>
-                  <div class="contact-text">
-                    <h4>Email</h4>
-                    <p>rachmadifarrel@gmail.com</p>
-                  </div>
-                </a>
-              </div>
-
-              <!-- RIGHT COLUMN -->
-              <div class="contact-column">
-
-                <a href="https://www.instagram.com/farrelrchmd/" target="_blank" rel="noopener" class="contact-card">
-                  <div class="contact-icon">
-                    <i class="fab fa-instagram"></i>
-                  </div>
-                  <div class="contact-text">
-                    <h4>Instagram</h4>
-                    <p>@farrelrchmd</p>
-                  </div>
-                </a>
-
-                <a href="https://github.com/WisdomInLucas" target="_blank" rel="noopener" class="contact-card">
-                  <div class="contact-icon">
-                    <i class="fab fa-github"></i>
-                  </div>
-                  <div class="contact-text">
-                    <h4>GitHub</h4>
-                    <p>/WisdomInLucas</p>
-                  </div>
-                </a>
-
-              </div>
-
-            </div>
-          </section>
-        </main>
+  </header>
+
+  <main id="main">
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="section home" id="home">
+      <div class="home__inner">
+        <p class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Aspiring AI Architect &amp; AI Engineer
+        </p>
+
+        <p class="role-ticker">
+          <span data-typewriter>Data Analyst</span><span class="ticker-cursor" aria-hidden="true">|</span>
+        </p>
+        <span class="sr-only">Data Analyst, Business Intelligence, AI Automation, Applied AI</span>
+
+        <h1 class="hero-title">Farrel Rachmadi</h1>
+
+        <p class="hero-description">
+          Final-year Information Science student who turns raw data into decisions — automating
+          financial workflows in Excel and n8n, building Power BI dashboards, and exploring applied
+          AI through large language models and NLP. Grounded in accounting and government finance,
+          with growing fluency in Python and machine learning fundamentals.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#contact" data-resume>Download CV</a>
+          <a class="btn btn--ghost" href="#projects">View Projects</a>
+        </div>
+
+        <dl class="hero-ledger" aria-label="Quick credentials">
+          <div class="ledger-entry"><dt>GPA / 4.00</dt><dd>3.77</dd></div>
+          <div class="ledger-entry"><dt>Certifications</dt><dd>02</dd></div>
+          <div class="ledger-entry"><dt>Projects</dt><dd>05</dd></div>
+          <div class="ledger-entry"><dt>Internships</dt><dd>04</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ═════════════════════════════════════════════ -->
+    <section class="section" id="about">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title">About Me</h2>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <p class="section-subtitle">Get to know me better</p>
+      </header>
+
+      <div class="about-hero">
+        <figure class="about-photo" data-reveal>
+          <img src="images/farrel_profesional.png" alt="Portrait of Farrel Rachmadi" width="420" height="525">
+        </figure>
+
+        <div class="about-story" data-reveal>
+          <h3>Who I Am</h3>
+          <p>
+            I'm Farrel Rachmadi, an Information Science student with a strong interest in
+            transforming data into actionable insight. My experience across government finance,
+            enterprise systems, and technology-driven environments has shaped how I connect raw
+            data with real business decisions — and increasingly, with applied AI tools like large
+            language models.
+          </p>
+          <p>
+            I'm particularly interested in building analytical systems that improve efficiency —
+            ranging from workflow automation and dashboard development to leading structured,
+            data-driven initiatives. With a foundation in accounting and data analysis, I bring
+            financial discipline and structured thinking into every project.
+          </p>
+          <p>
+            Beyond tools and frameworks, I value understanding context. I believe meaningful
+            solutions come from knowing not only <em>what</em> the data says, but <em>why</em>
+            it matters.
+          </p>
+
+          <blockquote class="story-quote">
+            <p>
+              “God grant me the grace to accept the things I cannot change, the courage to change
+              the things I can, and the wisdom to know the difference.”
+            </p>
+            <cite>Personal motto</cite>
+          </blockquote>
+        </div>
       </div>
 
-        <!-- Footer -->
-        <footer class="footer" id="mainFooter">
-            <p>Farrel Rachmadi. Personal Portfolio © <span id="year"></span></p>
-        </footer>
-<script src="assets/scriptjs.js"></script>
+      <div class="credentials" data-credentials data-reveal>
+        <div class="credentials__col">
+          <h3 class="block-heading">Education</h3>
+          <ul class="credential-list" data-education></ul>
+        </div>
+        <div class="credentials__col">
+          <h3 class="block-heading">Certification</h3>
+          <ul class="certificate-list" data-certifications></ul>
+        </div>
+      </div>
+
+      <div class="pillars" data-pillars data-reveal></div>
+    </section>
+
+    <!-- ══ SKILLS ════════════════════════════════════════════ -->
+    <section class="section" id="skills">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title">Skills &amp; Toolkit</h2>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <p class="section-subtitle">What I bring to a data &amp; AI team, grouped by how it gets used</p>
+      </header>
+
+      <div class="skills-grid" data-skills data-reveal></div>
+    </section>
+
+    <!-- ══ EXPERIENCE ════════════════════════════════════════ -->
+    <section class="section" id="experience">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title">Experience</h2>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <p class="section-subtitle">Professional &amp; organizational journey</p>
+      </header>
+
+      <div class="experience" data-experience data-reveal>
+        <div class="experience__tabs" role="tablist" aria-label="Roles" data-exp-tablist></div>
+        <div class="experience__panels" data-exp-panels></div>
+      </div>
+    </section>
+
+    <!-- ══ PROJECTS ══════════════════════════════════════════ -->
+    <section class="section" id="projects" data-projects>
+      <header class="section-head" data-reveal>
+        <h2 class="section-title">My Projects</h2>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <p class="section-subtitle">Showcasing my data analysis, automation, and design work</p>
+      </header>
+
+      <div class="project-filters" role="group" aria-label="Filter projects by category"
+           data-project-filters data-reveal></div>
+      <p class="sr-only" role="status" aria-live="polite" data-project-status></p>
+      <div class="projects-grid" data-project-grid data-reveal></div>
+    </section>
+
+    <!-- ══ CONTACT ═══════════════════════════════════════════ -->
+    <section class="section" id="contact">
+      <header class="section-head" data-reveal>
+        <h2 class="section-title">Contact</h2>
+        <div class="ledger-rule" aria-hidden="true"></div>
+        <p class="section-subtitle">Feel free to reach out for collaboration or discussion</p>
+      </header>
+
+      <a class="contact-direct" href="mailto:rachmadifarrel@gmail.com" data-reveal>Email Me Directly</a>
+      <div class="contact-grid" data-contacts data-reveal></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Farrel Rachmadi · Personal Portfolio © <span data-year>2026</span></p>
+  </footer>
+
+  <!-- Project detail dialog -->
+  <div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__overlay" data-modal-overlay></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-modal-close type="button" aria-label="Close project details"></button>
+      <div class="modal__body" data-modal-body></div>
+    </div>
+  </div>
+
+  <!-- Resume request dialog — what "Download CV" opens instead of a 404 -->
+  <div class="modal vault" data-resume-vault role="dialog" aria-modal="true" aria-labelledby="vault-title" aria-hidden="true">
+    <div class="modal__overlay" data-vault-overlay></div>
+    <div class="modal__panel vault__panel">
+      <button class="modal__close" data-vault-close type="button" aria-label="Close resume request"></button>
+      <div data-vault-body></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">
+      This portfolio renders its skills, experience, and project sections with JavaScript.
+      Please enable it, or reach me directly at
+      <a href="mailto:rachmadifarrel@gmail.com">rachmadifarrel@gmail.com</a>.
+    </p>
+  </noscript>
 </body>
 </html>
