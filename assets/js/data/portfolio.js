@@ -31,7 +31,7 @@ export const about = Object.freeze({
     "I'm Farrel Rachmadi, an Information Science student with a strong interest in transforming " +
       'data into actionable insight. My experience across government finance, enterprise systems, ' +
       'and technology-driven environments has shaped how I connect raw data with real business ' +
-      'decisions — and increasingly, with applied AI tools like large language models.',
+      'decisions and increasingly, with applied AI tools like large language models.',
     'I’m particularly interested in building analytical systems that improve efficiency — ' +
       'ranging from workflow automation and dashboard development to leading structured, ' +
       'data-driven initiatives. With a foundation in accounting and data analysis, I bring ' +
